@@ -1,312 +1,1595 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Production and Claims Dashboard (Demo)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<style>
-:root{--ink:#101828;--mute:#5d6678;--line:#e6e8ef;--bg:#f5f6fa;--card:#fff;--brand:#4338ca;--soft:#eeedfc;--green:#067647;--greenbg:#e7f6ee;--amber:#93500a;--amberbg:#fdf1dc;--red:#b42318;--redbg:#fdeceb;--coral:#e8704f;--teal:#0e9384}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
-h1,h2,p{margin:0}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-[hidden]{display:none!important}
-.btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;white-space:nowrap}
-.btn:hover{border-color:#c3c7d6}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.field{height:44px;padding:0 12px;border:1px solid #cdd1dd;border-radius:10px;background:#fff;min-width:0;width:100%}
-#login{min-height:100vh;display:grid;place-items:center;padding:24px}
-#login form{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:16px;box-shadow:0 20px 50px -25px rgba(16,24,40,.25)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal}
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
-aside .logo{margin:0 6px 22px}
-.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-weight:600;color:var(--mute);text-align:left}
-.nav:hover{background:var(--bg)}
-.nav[aria-current=page]{background:var(--soft);color:var(--brand)}
-.nav svg{width:18px;height:18px;flex:none}
-.who{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;display:grid;gap:8px}
-main{padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px;min-width:0}
-header{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-h1{font-size:24px;letter-spacing:-.02em}
-.sub{color:var(--mute)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.filters .field{width:auto}
-.seg{display:flex;background:#e9ebf2;border-radius:12px;padding:4px;gap:2px}
-.seg button{height:36px;min-width:76px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--mute)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
-.card h2{font-size:15px;margin-bottom:2px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin:6px 0;font-variant-numeric:tabular-nums}
-.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#eef0f5;color:var(--mute);white-space:nowrap}
-.good{background:var(--greenbg);color:var(--green)}.warn{background:var(--amberbg);color:var(--amber)}.bad{background:var(--redbg);color:var(--red)}
-.row{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.row3{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin:8px 0}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-#trend svg{width:100%;height:auto;display:block}
-#trend text{font-size:11px;fill:#5d6678}
-#trend .col{cursor:pointer}
-.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}
-.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ring div{width:100px;height:100px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
-.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-.list li{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.list small{display:block;color:var(--mute)}
-.donut .list{flex:1;min-width:130px;margin:0}
-.bar{height:6px;background:#eef0f5;border-radius:9px;margin-top:5px}.bar i{display:block;height:100%;border-radius:9px;background:var(--brand)}
-.table{overflow-x:auto;padding:4px 0}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:12px;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:13px 16px;border-bottom:1px solid #f0f1f5;vertical-align:top}
-tr:last-child td{border-bottom:0}
-td small{display:block;color:var(--mute)}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.empty{color:var(--mute);padding:20px;text-align:center}
-dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 24px));box-shadow:0 30px 70px -20px rgba(16,24,40,.45)}
-dialog::backdrop{background:rgba(16,24,40,.45)}
-dialog form{padding:24px;display:grid;gap:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:grid;gap:5px;font-size:13px;font-weight:600}
-.wide{grid-column:1/-1}
-.err{color:var(--red);font-weight:600}
-#toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;max-width:calc(100vw - 40px)}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row,.row3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:12px}aside .logo{width:100%;margin:0 0 6px}.nav{padding:0 10px}.nav svg{display:none}.who{margin:0;width:100%;grid-auto-flow:column;align-items:center}main{padding:18px 14px}}
-@media(max-width:520px){.kpis,.grid2{grid-template-columns:minmax(0,1fr)}}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex" />
+    <title>Production and Claims Dashboard (Demo)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --ink: #101828;
+        --mute: #5d6678;
+        --line: #e6e8ef;
+        --bg: #f5f6fa;
+        --card: #fff;
+        --brand: #4338ca;
+        --soft: #eeedfc;
+        --green: #067647;
+        --greenbg: #e7f6ee;
+        --amber: #93500a;
+        --amberbg: #fdf1dc;
+        --red: #b42318;
+        --redbg: #fdeceb;
+        --coral: #e8704f;
+        --teal: #0e9384;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 "Plus Jakarta Sans",
+          system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .btn {
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        border-color: #c3c7d6;
+      }
+      .btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+      .field {
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid #cdd1dd;
+        border-radius: 10px;
+        background: #fff;
+        min-width: 0;
+        width: 100%;
+      }
+      #login {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      #login form {
+        width: 100%;
+        max-width: 400px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 32px;
+        display: grid;
+        gap: 16px;
+        box-shadow: 0 20px 50px -25px rgba(16, 24, 40, 0.25);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .logo i {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: var(--brand);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-style: normal;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding: 22px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+      }
+      aside .logo {
+        margin: 0 6px 22px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 10px;
+        background: none;
+        font-weight: 600;
+        color: var(--mute);
+        text-align: left;
+      }
+      .nav:hover {
+        background: var(--bg);
+      }
+      .nav[aria-current="page"] {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      .nav svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .who {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding: 14px 6px 0;
+        display: grid;
+        gap: 8px;
+      }
+      main {
+        padding: 24px 28px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h1 {
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: var(--mute);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .filters .field {
+        width: auto;
+      }
+      .seg {
+        display: flex;
+        background: #e9ebf2;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 2px;
+      }
+      .seg button {
+        height: 36px;
+        min-width: 76px;
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        font-weight: 600;
+        color: var(--mute);
+      }
+      .seg button[aria-pressed="true"] {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.14);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        min-width: 0;
+      }
+      .card h2 {
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .kpi b {
+        display: block;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+        margin: 6px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .chip {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #eef0f5;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+      .good {
+        background: var(--greenbg);
+        color: var(--green);
+      }
+      .warn {
+        background: var(--amberbg);
+        color: var(--amber);
+      }
+      .bad {
+        background: var(--redbg);
+        color: var(--red);
+      }
+      .row {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      }
+      .row3 {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+        color: var(--mute);
+        margin: 8px 0;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      #trend svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #trend text {
+        font-size: 11px;
+        fill: #5d6678;
+      }
+      #trend .col {
+        cursor: pointer;
+      }
+      .donut {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .ring {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .ring div {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      .list {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+      .list small {
+        display: block;
+        color: var(--mute);
+      }
+      .donut .list {
+        flex: 1;
+        min-width: 130px;
+        margin: 0;
+      }
+      .bar {
+        height: 6px;
+        background: #eef0f5;
+        border-radius: 9px;
+        margin-top: 5px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 9px;
+        background: var(--brand);
+      }
+      .table {
+        overflow-x: auto;
+        padding: 4px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-size: 12px;
+        color: var(--mute);
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 13px 16px;
+        border-bottom: 1px solid #f0f1f5;
+        vertical-align: top;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td small {
+        display: block;
+        color: var(--mute);
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .empty {
+        color: var(--mute);
+        padding: 20px;
+        text-align: center;
+      }
+      dialog {
+        border: 0;
+        border-radius: 18px;
+        padding: 0;
+        width: min(640px, calc(100vw - 24px));
+        box-shadow: 0 30px 70px -20px rgba(16, 24, 40, 0.45);
+      }
+      dialog::backdrop {
+        background: rgba(16, 24, 40, 0.45);
+      }
+      dialog form {
+        padding: 24px;
+        display: grid;
+        gap: 16px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .err {
+        color: var(--red);
+        font-weight: 600;
+      }
+      #toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: var(--ink);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        max-width: calc(100vw - 40px);
+      }
+      @media (max-width: 1100px) {
+        .kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .row,
+        .row3 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 760px) {
+        .app {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: start;
+        }
+        aside {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 12px;
+        }
+        aside .logo {
+          width: 100%;
+          margin: 0 0 6px;
+        }
+        .nav {
+          padding: 0 10px;
+        }
+        .nav svg {
+          display: none;
+        }
+        .who {
+          margin: 0;
+          width: 100%;
+          grid-auto-flow: column;
+          align-items: center;
+        }
+        main {
+          padding: 18px 14px;
+        }
+      }
+      @media (max-width: 520px) {
+        .kpis,
+        .grid2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 760px) {
+        #nav {
+          display: grid !important;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 5;
+          background: #fff;
+          border-top: 1px solid var(--line);
+          padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        }
+        #nav .nav {
+          flex-direction: column;
+          justify-content: center;
+          gap: 2px;
+          height: 56px;
+          padding: 0;
+          font-size: 12px;
+        }
+        #nav .nav svg {
+          display: block;
+          width: 20px;
+          height: 20px;
+        }
+        main {
+          padding-bottom: 100px;
+        }
+        #toast {
+          bottom: 84px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login">
+      <form id="loginForm">
+        <div class="logo"><i>P</i>Production &amp; Claims</div>
+        <div>
+          <h1>Sign in</h1>
+          <p class="sub">Demo with sample data. No password needed.</p>
+        </div>
+        <label
+          >Continue as<select id="user" class="field">
+            <option>Ada</option>
+            <option>Tunde</option>
+            <option>Kemi</option>
+          </select></label
+        >
+        <button class="btn primary">Open dashboard</button>
+        <p class="sub">
+          In the live system, each employee has a username and password.
+        </p>
+      </form>
+    </div>
 
-<div id="login">
-<form id="loginForm">
-<div class="logo"><i>P</i>Production &amp; Claims</div>
-<div><h1>Sign in</h1><p class="sub">Demo with sample data. No password needed.</p></div>
-<label>Continue as<select id="user" class="field"><option>Ada</option><option>Tunde</option><option>Kemi</option></select></label>
-<button class="btn primary">Open dashboard</button>
-<p class="sub">In the live system, each employee has a username and password.</p>
-</form>
-</div>
+    <div class="app" id="app" hidden>
+      <aside>
+        <div class="logo"><i>P</i>Production &amp; Claims</div>
+        <nav style="display: contents" id="nav"></nav>
+        <div class="who">
+          <span>Signed in as <b id="name"></b></span
+          ><button class="btn" id="reset">Reset demo</button
+          ><button class="btn" id="out">Sign out</button>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <h1 id="title"></h1>
+            <p class="sub" id="periodText"></p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="export">Export CSV</button
+            ><button class="btn" id="addClaim">New claim</button
+            ><button class="btn primary" id="addProd">New business</button>
+          </div>
+        </header>
+        <div class="filters" id="filters">
+          <div class="seg" role="group" aria-label="Period" id="seg">
+            <button data-m="month">Month</button
+            ><button data-m="quarter">Quarter</button
+            ><button data-m="year">Year</button>
+          </div>
+          <select class="field" id="period" aria-label="Choose period"></select>
+          <select class="field" id="type" aria-label="Policy type">
+            <option value="">All policy types</option>
+            <option>Motor</option>
+            <option>Fire</option>
+            <option>Marine</option>
+            <option>Group life</option>
+          </select>
+          <select class="field" id="staff" aria-label="Staff">
+            <option value="">All staff</option>
+            <option>Ada</option>
+            <option>Tunde</option>
+            <option>Kemi</option>
+          </select>
+        </div>
+        <div id="view" style="display: contents"></div>
+      </main>
+    </div>
 
-<div class="app" id="app" hidden>
-<aside>
-<div class="logo"><i>P</i>Production &amp; Claims</div>
-<nav style="display:contents" id="nav"></nav>
-<div class="who"><span>Signed in as <b id="name"></b></span><button class="btn" id="reset">Reset demo</button><button class="btn" id="out">Sign out</button></div>
-</aside>
-<main>
-<header>
-<div><h1 id="title"></h1><p class="sub" id="periodText"></p></div>
-<div class="actions"><button class="btn" id="export">Export CSV</button><button class="btn" id="addClaim">New claim</button><button class="btn primary" id="addProd">New business</button></div>
-</header>
-<div class="filters" id="filters">
-<div class="seg" role="group" aria-label="Period" id="seg"><button data-m="month">Month</button><button data-m="quarter">Quarter</button><button data-m="year">Year</button></div>
-<select class="field" id="period" aria-label="Choose period"></select>
-<select class="field" id="type" aria-label="Policy type"><option value="">All policy types</option><option>Motor</option><option>Fire</option><option>Marine</option><option>Group life</option></select>
-<select class="field" id="staff" aria-label="Staff"><option value="">All staff</option><option>Ada</option><option>Tunde</option><option>Kemi</option></select>
-</div>
-<div id="view" style="display:contents"></div>
-</main>
-</div>
+    <dialog id="dlg" aria-labelledby="dlgTitle">
+      <form id="entry" novalidate></form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
 
-<dialog id="dlg" aria-labelledby="dlgTitle"><form id="entry" novalidate></form></dialog>
-<div id="toast" role="status" hidden></div>
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const M = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ];
+        const TYPES = ["Motor", "Fire", "Marine", "Group life"],
+          COL = ["#4338ca", "#e8704f", "#0e9384", "#b08910"];
+        const TODAY = "2026-12-30",
+          KEY = "pc-demo-v1";
+        const esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const money = (n) => "₦" + Math.round(n).toLocaleString("en-NG");
+        const short = (n) =>
+          n >= 1e6
+            ? "₦" + (n / 1e6).toFixed(1) + "m"
+            : n >= 1e3
+              ? "₦" + Math.round(n / 1e3) + "k"
+              : "₦" + Math.round(n);
+        const date = (d) =>
+          d
+            ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "";
+        const sum = (a, k) => a.reduce((t, x) => t + Number(x[k] || 0), 0);
+        const nextYear = (d) => {
+          const x = new Date(d + "T00:00:00Z");
+          x.setUTCFullYear(x.getUTCFullYear() + 1);
+          return x.toISOString().slice(0, 10);
+        };
+        const dayBefore = (d) => {
+          const x = new Date(d + "T00:00:00Z");
+          x.setUTCDate(x.getUTCDate() - 1);
+          return x.toISOString().slice(0, 10);
+        };
 
-<script>
-(function(){
-const $=s=>document.querySelector(s);
-const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const TYPES=['Motor','Fire','Marine','Group life'], COL=['#4338ca','#e8704f','#0e9384','#b08910'];
-const TODAY='2026-12-30', KEY='pc-demo-v1';
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'₦'+Math.round(n).toLocaleString('en-NG');
-const short=n=>n>=1e6?'₦'+(n/1e6).toFixed(1)+'m':n>=1e3?'₦'+Math.round(n/1e3)+'k':'₦'+Math.round(n);
-const date=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
-const sum=(a,k)=>a.reduce((t,x)=>t+Number(x[k]||0),0);
-const nextYear=d=>{const x=new Date(d+'T00:00:00Z');x.setUTCFullYear(x.getUTCFullYear()+1);return x.toISOString().slice(0,10)};
-const dayBefore=d=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()-1);return x.toISOString().slice(0,10)};
+        function seed() {
+          const names = [
+            "Harbour Foods",
+            "Greenline Logistics",
+            "Delta Traders",
+            "Summit Schools",
+            "Kora Clinics",
+            "Bluegate Motors",
+            "Orchid Hotels",
+            "Cedar Farms",
+            "Niger Textiles",
+            "Atlas Builders",
+            "Palm Pharmacy",
+            "Sunrise Academy",
+          ];
+          const staff = ["Ada", "Tunde", "Kemi"],
+            ins = ["Insurer A", "Insurer B", "Insurer C", "Insurer D"];
+          const prod = [],
+            claims = [];
+          for (let m = 0; m < 12; m++) {
+            const n = 3 + ((m * 5) % 4);
+            for (let i = 0; i < n; i++) {
+              const x = m * 7 + i * 3,
+                start =
+                  "2026-" +
+                  String(m + 1).padStart(2, "0") +
+                  "-" +
+                  String(3 + i * 4).padStart(2, "0");
+              const premium = 900000 + ((x * 370000) % 4300000),
+                paid = m < 10 || i % 2 === 0;
+              prod.push({
+                id: prod.length + 1,
+                insured: names[(x + m) % 12],
+                type: TYPES[(i + m) % 4],
+                start,
+                expiry: dayBefore(nextYear(start)),
+                renewal: nextYear(start),
+                uw:
+                  x % 3 === 0
+                    ? ins[x % 4] + " 60%, " + ins[(x + 1) % 4] + " 40%"
+                    : ins[x % 4] + " 100%",
+                by: staff[(m + i * 2) % 3],
+                premium,
+                commission: Math.round(premium * 0.125),
+                pay: paid ? "Paid" : "Pending",
+                paydate: paid ? start : "",
+              });
+            }
+          }
+          const kinds = {
+            Motor: "Accident",
+            Fire: "Fire damage",
+            Marine: "Cargo loss",
+            "Group life": "Death benefit",
+          };
+          prod
+            .filter((p, i) => i % 3 === 1)
+            .forEach((p, i) => {
+              const settled = Number(p.start.slice(5, 7)) < 9 && i % 4 !== 3,
+                claimed = Math.round(p.premium * (0.25 + (i % 5) * 0.12));
+              const d = p.start.slice(0, 8) + "26";
+              claims.push({
+                id: claims.length + 1,
+                pid: p.id,
+                kind: kinds[p.type],
+                date: d,
+                desc: "Sample claim for demonstration",
+                claimed,
+                paid: settled ? Math.round(claimed * 0.9) : 0,
+                by: staff[(i + 1) % 3],
+                status: settled
+                  ? "Settled"
+                  : i % 2
+                    ? "Documents requested"
+                    : "With insurer",
+              });
+            });
+          return { prod, claims };
+        }
+        let data;
+        try {
+          data = JSON.parse(localStorage.getItem(KEY));
+        } catch (e) {}
+        if (!data || !data.prod || !data.claims) data = seed();
+        const save = () => {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(data));
+          } catch (e) {}
+        };
+        const s = {
+          user: "Ada",
+          tab: "dash",
+          mode: "month",
+          idx: 11,
+          type: "",
+          staff: "",
+        };
 
-function seed(){
-  const names=['Harbour Foods','Greenline Logistics','Delta Traders','Summit Schools','Kora Clinics','Bluegate Motors','Orchid Hotels','Cedar Farms','Niger Textiles','Atlas Builders','Palm Pharmacy','Sunrise Academy'];
-  const staff=['Ada','Tunde','Kemi'], ins=['Insurer A','Insurer B','Insurer C','Insurer D'];
-  const prod=[],claims=[];
-  for(let m=0;m<12;m++){
-    const n=3+((m*5)%4);
-    for(let i=0;i<n;i++){
-      const x=m*7+i*3, start='2026-'+String(m+1).padStart(2,'0')+'-'+String(3+i*4).padStart(2,'0');
-      const premium=900000+((x*370000)%4300000), paid=(m<10||i%2===0);
-      prod.push({id:prod.length+1,insured:names[(x+m)%12],type:TYPES[(i+m)%4],start,expiry:dayBefore(nextYear(start)),renewal:nextYear(start),
-        uw:x%3===0?ins[x%4]+' 60%, '+ins[(x+1)%4]+' 40%':ins[x%4]+' 100%',by:staff[(m+i*2)%3],premium,commission:Math.round(premium*.125),pay:paid?'Paid':'Pending',paydate:paid?start:''});
-    }
-  }
-  const kinds={Motor:'Accident',Fire:'Fire damage',Marine:'Cargo loss','Group life':'Death benefit'};
-  prod.filter((p,i)=>i%3===1).forEach((p,i)=>{
-    const settled=Number(p.start.slice(5,7))<9&&i%4!==3, claimed=Math.round(p.premium*(.25+(i%5)*.12));
-    const d=p.start.slice(0,8)+'26';
-    claims.push({id:claims.length+1,pid:p.id,kind:kinds[p.type],date:d,desc:'Sample claim for demonstration',claimed,paid:settled?Math.round(claimed*.9):0,by:staff[(i+1)%3],status:settled?'Settled':(i%2?'Documents requested':'With insurer')});
-  });
-  return {prod,claims};
-}
-let data; try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!data||!data.prod||!data.claims)data=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
-const s={user:'Ada',tab:'dash',mode:'month',idx:11,type:'',staff:''};
+        const icon = (d) =>
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+          d +
+          '"/></svg>';
+        const TABS = [
+          [
+            "dash",
+            "Dashboard",
+            "M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z",
+          ],
+          ["prod", "Production", "M4 20V10M10 20V4M16 20v-7M22 20H2"],
+          ["claims", "Claims", "M6 3h9l4 4v14H6zM9 12h7M9 16h7"],
+          ["renew", "Renewals", "M20 11a8 8 0 1 0-2 6M20 5v6h-6"],
+        ];
 
-const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
-const TABS=[['dash','Dashboard','M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z'],['prod','Production','M4 20V10M10 20V4M16 20v-7M22 20H2'],['claims','Claims','M6 3h9l4 4v14H6zM9 12h7M9 16h7'],['renew','Renewals','M20 11a8 8 0 1 0-2 6M20 5v6h-6']];
+        const range = () =>
+          s.mode === "month"
+            ? [s.idx, s.idx]
+            : s.mode === "quarter"
+              ? [s.idx * 3, s.idx * 3 + 2]
+              : [0, 11];
+        const inRange = (d, r) =>
+          d.slice(0, 4) === "2026" &&
+          Number(d.slice(5, 7)) - 1 >= r[0] &&
+          Number(d.slice(5, 7)) - 1 <= r[1];
+        const policy = (id) => data.prod.find((p) => p.id === id);
+        const prods = () =>
+          data.prod.filter(
+            (p) =>
+              (!s.type || p.type === s.type) && (!s.staff || p.by === s.staff),
+          );
+        const clms = () =>
+          data.claims.filter(
+            (c) =>
+              (!s.type || policy(c.pid).type === s.type) &&
+              (!s.staff || c.by === s.staff),
+          );
+        const periodName = () =>
+          s.mode === "month"
+            ? M[s.idx] + " 2026"
+            : s.mode === "quarter"
+              ? "Q" + (s.idx + 1) + " 2026"
+              : "Year 2026";
+        const chip = (v) =>
+          '<span class="chip ' +
+          (v === "Paid" || v === "Settled"
+            ? "good"
+            : v === "Pending" || v === "With insurer"
+              ? "warn"
+              : v === "Documents requested"
+                ? "bad"
+                : "") +
+          '">' +
+          esc(v) +
+          "</span>";
 
-const range=()=>s.mode==='month'?[s.idx,s.idx]:s.mode==='quarter'?[s.idx*3,s.idx*3+2]:[0,11];
-const inRange=(d,r)=>d.slice(0,4)==='2026'&&Number(d.slice(5,7))-1>=r[0]&&Number(d.slice(5,7))-1<=r[1];
-const policy=id=>data.prod.find(p=>p.id===id);
-const prods=()=>data.prod.filter(p=>(!s.type||p.type===s.type)&&(!s.staff||p.by===s.staff));
-const clms=()=>data.claims.filter(c=>(!s.type||policy(c.pid).type===s.type)&&(!s.staff||c.by===s.staff));
-const periodName=()=>s.mode==='month'?M[s.idx]+' 2026':s.mode==='quarter'?'Q'+(s.idx+1)+' 2026':'Year 2026';
-const chip=v=>'<span class="chip '+(v==='Paid'||v==='Settled'?'good':v==='Pending'||v==='With insurer'?'warn':v==='Documents requested'?'bad':'')+'">'+esc(v)+'</span>';
+        function delta(now, before, upGood) {
+          if (s.mode === "year" || s.idx === 0)
+            return '<span class="chip">No earlier data</span>';
+          if (!before)
+            return '<span class="chip">Nothing last ' + s.mode + "</span>";
+          const p = ((now - before) / before) * 100,
+            good = p >= 0 === upGood;
+          return (
+            '<span class="chip ' +
+            (good ? "good" : "bad") +
+            '">' +
+            (p >= 0 ? "▲ " : "▼ ") +
+            Math.abs(p).toFixed(1) +
+            '%</span> <span class="sub">vs last ' +
+            s.mode +
+            "</span>"
+          );
+        }
+        const table = (head, rows) =>
+          '<section class="card table"><table><thead><tr>' +
+          head
+            .map(
+              (h) =>
+                "<th" +
+                (h[1] === "#" ? ' class="num"' : "") +
+                ">" +
+                h[0] +
+                "</th>",
+            )
+            .join("") +
+          "</tr></thead><tbody>" +
+          (rows.join("") ||
+            '<tr><td class="empty" colspan="' +
+              head.length +
+              '">No records for this filter.</td></tr>') +
+          "</tbody></table></section>";
 
-function delta(now,before,upGood){
-  if(s.mode==='year'||s.idx===0)return '<span class="chip">No earlier data</span>';
-  if(!before)return '<span class="chip">Nothing last '+s.mode+'</span>';
-  const p=(now-before)/before*100, good=(p>=0)===upGood;
-  return '<span class="chip '+(good?'good':'bad')+'">'+(p>=0?'▲ ':'▼ ')+Math.abs(p).toFixed(1)+'%</span> <span class="sub">vs last '+s.mode+'</span>';
-}
-const table=(head,rows)=>'<section class="card table"><table><thead><tr>'+head.map(h=>'<th'+(h[1]==='#'?' class="num"':'')+'>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+(rows.join('')||'<tr><td class="empty" colspan="'+head.length+'">No records for this filter.</td></tr>')+'</tbody></table></section>';
+        function trend() {
+          const p = prods(),
+            c = clms(),
+            r = range();
+          const a = M.map((_, i) =>
+              sum(
+                p.filter((x) => inRange(x.start, [i, i])),
+                "premium",
+              ),
+            ),
+            b = M.map((_, i) =>
+              sum(
+                c.filter((x) => inRange(x.date, [i, i])),
+                "paid",
+              ),
+            );
+          const max = Math.max(1, ...a, ...b) * 1.1,
+            W = 720,
+            H = 250,
+            y = (v) => 215 - (v / max) * 200;
+          let g = "";
+          for (let i = 0; i <= 4; i++) {
+            const v = (max * i) / 4;
+            g +=
+              '<line x1="48" x2="' +
+              W +
+              '" y1="' +
+              y(v) +
+              '" y2="' +
+              y(v) +
+              '" stroke="#eceef4"/><text x="0" y="' +
+              (y(v) + 4) +
+              '">' +
+              short(v) +
+              "</text>";
+          }
+          M.forEach((m, i) => {
+            const x = 54 + i * 55.5,
+              on = i >= r[0] && i <= r[1];
+            g +=
+              '<g class="col" data-month="' +
+              i +
+              '"><title>' +
+              m +
+              ": premium " +
+              money(a[i]) +
+              ", claims paid " +
+              money(b[i]) +
+              '</title><rect x="' +
+              (x - 4) +
+              '" y="10" width="52" height="232" rx="8" fill="' +
+              (on && s.mode !== "year" ? "#f2f1fd" : "transparent") +
+              '"/><rect x="' +
+              (x + 3) +
+              '" y="' +
+              y(a[i]) +
+              '" width="18" height="' +
+              (215 - y(a[i])) +
+              '" rx="4" fill="' +
+              (on ? "#4338ca" : "#b9b5ee") +
+              '"/><rect x="' +
+              (x + 24) +
+              '" y="' +
+              y(b[i]) +
+              '" width="18" height="' +
+              (215 - y(b[i])) +
+              '" rx="4" fill="' +
+              (on ? "#e8704f" : "#f5c3b5") +
+              '"/><text x="' +
+              (x + 22) +
+              '" y="234" text-anchor="middle">' +
+              m.slice(0, 3) +
+              "</text></g>";
+          });
+          return (
+            '<svg viewBox="0 0 ' +
+            W +
+            " " +
+            H +
+            '" role="img" aria-label="Premium and claims paid for each month of 2026">' +
+            g +
+            "</svg>"
+          );
+        }
 
-function trend(){
-  const p=prods(),c=clms(),r=range();
-  const a=M.map((_,i)=>sum(p.filter(x=>inRange(x.start,[i,i])),'premium')), b=M.map((_,i)=>sum(c.filter(x=>inRange(x.date,[i,i])),'paid'));
-  const max=Math.max(1,...a,...b)*1.1, W=720,H=250, y=v=>215-v/max*200;
-  let g='';
-  for(let i=0;i<=4;i++){const v=max*i/4;g+='<line x1="48" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eceef4"/><text x="0" y="'+(y(v)+4)+'">'+short(v)+'</text>'}
-  M.forEach((m,i)=>{const x=54+i*55.5,on=i>=r[0]&&i<=r[1];
-    g+='<g class="col" data-month="'+i+'"><title>'+m+': premium '+money(a[i])+', claims paid '+money(b[i])+'</title><rect x="'+(x-4)+'" y="10" width="52" height="232" rx="8" fill="'+(on&&s.mode!=='year'?'#f2f1fd':'transparent')+'"/><rect x="'+(x+3)+'" y="'+y(a[i])+'" width="18" height="'+(215-y(a[i]))+'" rx="4" fill="'+(on?'#4338ca':'#b9b5ee')+'"/><rect x="'+(x+24)+'" y="'+y(b[i])+'" width="18" height="'+(215-y(b[i]))+'" rx="4" fill="'+(on?'#e8704f':'#f5c3b5')+'"/><text x="'+(x+22)+'" y="234" text-anchor="middle">'+m.slice(0,3)+'</text></g>'});
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Premium and claims paid for each month of 2026">'+g+'</svg>';
-}
+        function dash() {
+          const r = range(),
+            prev =
+              s.mode === "month"
+                ? [s.idx - 1, s.idx - 1]
+                : s.mode === "quarter"
+                  ? [s.idx * 3 - 3, s.idx * 3 - 1]
+                  : [-1, -1];
+          const P = prods().filter((x) => inRange(x.start, r)),
+            Q = prods().filter((x) => inRange(x.start, prev));
+          const C = clms().filter((x) => inRange(x.date, r)),
+            D = clms().filter((x) => inRange(x.date, prev));
+          const open = (a) => a.filter((x) => x.status !== "Settled");
+          const kpi = (l, v, d) =>
+            '<section class="card kpi"><span class="sub">' +
+            l +
+            "</span><b>" +
+            v +
+            "</b>" +
+            d +
+            "</section>";
+          const total = sum(P, "premium");
+          let at = 0;
+          const mix = TYPES.map((t, i) => ({
+            t,
+            i,
+            v: sum(
+              P.filter((x) => x.type === t),
+              "premium",
+            ),
+          }));
+          const stops = mix
+            .map((m) => {
+              const f = at;
+              at += total ? (m.v / total) * 100 : 0;
+              return COL[m.i] + " " + f + "% " + at + "%";
+            })
+            .join(",");
+          const team = ["Ada", "Tunde", "Kemi"]
+            .map((n) => ({
+              n,
+              v: sum(
+                P.filter((x) => x.by === n),
+                "premium",
+              ),
+              c: P.filter((x) => x.by === n).length,
+            }))
+            .sort((a, b) => b.v - a.v);
+          const top = Math.max(1, ...team.map((t) => t.v));
+          const due = prods()
+            .filter((p) => p.renewal >= TODAY)
+            .sort((a, b) => a.renewal.localeCompare(b.renewal))
+            .slice(0, 4);
+          const li = (a, b, c) =>
+            "<li><span>" + a + "<small>" + b + "</small></span>" + c + "</li>";
+          return (
+            '<div class="kpis">' +
+            kpi(
+              "Premium written",
+              short(total),
+              delta(total, sum(Q, "premium"), true),
+            ) +
+            kpi(
+              "Commission earned",
+              short(sum(P, "commission")),
+              delta(sum(P, "commission"), sum(Q, "commission"), true),
+            ) +
+            kpi(
+              "Claims paid",
+              short(sum(C, "paid")),
+              delta(sum(C, "paid"), sum(D, "paid"), false),
+            ) +
+            kpi(
+              "Outstanding claims",
+              short(sum(open(C), "claimed")),
+              '<span class="chip ' +
+                (open(C).length ? "warn" : "good") +
+                '">' +
+                open(C).length +
+                ' open</span> <span class="sub">lodged in period</span>',
+            ) +
+            "</div>" +
+            '<div class="row"><section class="card" id="trend"><h2>Premium and claims by month</h2><p class="sub">Select a month to filter the dashboard.</p><div class="legend"><span><i style="background:#4338ca"></i>Premium</span><span><i style="background:#e8704f"></i>Claims paid</span></div>' +
+            trend() +
+            "</section>" +
+            '<section class="card"><h2>Policy mix</h2><p class="sub">Share of premium</p><div class="donut"><div class="ring" style="background:' +
+            (total ? "conic-gradient(" + stops + ")" : "#eef0f5") +
+            '"><div><b>' +
+            short(total) +
+            '</b><span class="sub">' +
+            P.length +
+            ' policies</span></div></div><ul class="list">' +
+            mix
+              .map(
+                (m) =>
+                  '<li><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:' +
+                  COL[m.i] +
+                  '"></i>' +
+                  m.t +
+                  "</span><b>" +
+                  (total ? Math.round((m.v / total) * 100) : 0) +
+                  "%</b></li>",
+              )
+              .join("") +
+            "</ul></div></section></div>" +
+            '<div class="row3"><section class="card"><h2>Business by staff</h2><ul class="list">' +
+            team
+              .map(
+                (t) =>
+                  '<li style="display:block"><div style="display:flex;justify-content:space-between"><span>' +
+                  t.n +
+                  ' <span class="sub">· ' +
+                  t.c +
+                  " policies</span></span><b>" +
+                  short(t.v) +
+                  '</b></div><div class="bar"><i style="width:' +
+                  (t.v / top) * 100 +
+                  '%"></i></div></li>',
+              )
+              .join("") +
+            "</ul></section>" +
+            '<section class="card"><h2>Open claims</h2><ul class="list">' +
+            (open(C)
+              .slice(0, 4)
+              .map((c) =>
+                li(
+                  esc(policy(c.pid).insured),
+                  money(c.claimed),
+                  chip(c.status),
+                ),
+              )
+              .join("") ||
+              '<li class="sub">No open claims in this period.</li>') +
+            "</ul></section>" +
+            '<section class="card"><h2>Next renewals</h2><ul class="list">' +
+            (due
+              .map((p) =>
+                li(
+                  esc(p.insured),
+                  esc(p.type) + " · " + short(p.premium),
+                  '<span class="chip">' + date(p.renewal) + "</span>",
+                ),
+              )
+              .join("") || '<li class="sub">None upcoming.</li>') +
+            "</ul></section></div>"
+          );
+        }
+        function prodView() {
+          return table(
+            [
+              ["Insured"],
+              ["Effective / expiry"],
+              ["Renewal"],
+              ["Underwriters"],
+              ["Placed by"],
+              ["Premium", "#"],
+              ["Commission", "#"],
+              ["Payment"],
+            ],
+            prods()
+              .filter((x) => inRange(x.start, range()))
+              .map(
+                (p) =>
+                  "<tr><td><b>" +
+                  esc(p.insured) +
+                  "</b><small>" +
+                  esc(p.type) +
+                  "</small></td><td>" +
+                  date(p.start) +
+                  "<small>" +
+                  date(p.expiry) +
+                  "</small></td><td>" +
+                  date(p.renewal) +
+                  "</td><td>" +
+                  esc(p.uw) +
+                  "</td><td>" +
+                  esc(p.by) +
+                  '</td><td class="num">' +
+                  money(p.premium) +
+                  '</td><td class="num">' +
+                  money(p.commission) +
+                  "</td><td>" +
+                  chip(p.pay) +
+                  "<small>" +
+                  date(p.paydate) +
+                  "</small></td></tr>",
+              ),
+          );
+        }
+        function claimView() {
+          return table(
+            [
+              ["Insured"],
+              ["Insurer"],
+              ["Lodged"],
+              ["Description"],
+              ["Claimed", "#"],
+              ["Paid", "#"],
+              ["Handler"],
+              ["Status"],
+            ],
+            clms()
+              .filter((x) => inRange(x.date, range()))
+              .map((c) => {
+                const p = policy(c.pid);
+                return (
+                  "<tr><td><b>" +
+                  esc(p.insured) +
+                  "</b><small>" +
+                  esc(c.kind) +
+                  "</small></td><td>" +
+                  esc(p.uw.split(/ \d+%/)[0]) +
+                  "</td><td>" +
+                  date(c.date) +
+                  "</td><td>" +
+                  esc(c.desc) +
+                  '</td><td class="num">' +
+                  money(c.claimed) +
+                  '</td><td class="num">' +
+                  money(c.paid) +
+                  "</td><td>" +
+                  esc(c.by) +
+                  "</td><td>" +
+                  chip(c.status) +
+                  '<br><button class="btn" style="margin-top:8px" data-edit="' +
+                  c.id +
+                  '">Update</button></td></tr>'
+                );
+              }),
+          );
+        }
+        function renewView() {
+          return table(
+            [
+              ["Renewal date"],
+              ["Insured"],
+              ["Policy type"],
+              ["Premium", "#"],
+              ["Placed by"],
+            ],
+            prods()
+              .filter((p) => p.renewal >= TODAY)
+              .sort((a, b) => a.renewal.localeCompare(b.renewal))
+              .map(
+                (p) =>
+                  "<tr><td><b>" +
+                  date(p.renewal) +
+                  "</b></td><td>" +
+                  esc(p.insured) +
+                  "</td><td>" +
+                  esc(p.type) +
+                  '</td><td class="num">' +
+                  money(p.premium) +
+                  "</td><td>" +
+                  esc(p.by) +
+                  "</td></tr>",
+              ),
+          );
+        }
 
-function dash(){
-  const r=range(), prev=s.mode==='month'?[s.idx-1,s.idx-1]:s.mode==='quarter'?[s.idx*3-3,s.idx*3-1]:[-1,-1];
-  const P=prods().filter(x=>inRange(x.start,r)), Q=prods().filter(x=>inRange(x.start,prev));
-  const C=clms().filter(x=>inRange(x.date,r)), D=clms().filter(x=>inRange(x.date,prev));
-  const open=a=>a.filter(x=>x.status!=='Settled');
-  const kpi=(l,v,d)=>'<section class="card kpi"><span class="sub">'+l+'</span><b>'+v+'</b>'+d+'</section>';
-  const total=sum(P,'premium'); let at=0;
-  const mix=TYPES.map((t,i)=>({t,i,v:sum(P.filter(x=>x.type===t),'premium')}));
-  const stops=mix.map(m=>{const f=at;at+=total?m.v/total*100:0;return COL[m.i]+' '+f+'% '+at+'%'}).join(',');
-  const team=['Ada','Tunde','Kemi'].map(n=>({n,v:sum(P.filter(x=>x.by===n),'premium'),c:P.filter(x=>x.by===n).length})).sort((a,b)=>b.v-a.v);
-  const top=Math.max(1,...team.map(t=>t.v));
-  const due=prods().filter(p=>p.renewal>=TODAY).sort((a,b)=>a.renewal.localeCompare(b.renewal)).slice(0,4);
-  const li=(a,b,c)=>'<li><span>'+a+'<small>'+b+'</small></span>'+c+'</li>';
-  return '<div class="kpis">'+
-    kpi('Premium written',short(total),delta(total,sum(Q,'premium'),true))+
-    kpi('Commission earned',short(sum(P,'commission')),delta(sum(P,'commission'),sum(Q,'commission'),true))+
-    kpi('Claims paid',short(sum(C,'paid')),delta(sum(C,'paid'),sum(D,'paid'),false))+
-    kpi('Outstanding claims',short(sum(open(C),'claimed')),'<span class="chip '+(open(C).length?'warn':'good')+'">'+open(C).length+' open</span> <span class="sub">lodged in period</span>')+'</div>'+
-    '<div class="row"><section class="card" id="trend"><h2>Premium and claims by month</h2><p class="sub">Select a month to filter the dashboard.</p><div class="legend"><span><i style="background:#4338ca"></i>Premium</span><span><i style="background:#e8704f"></i>Claims paid</span></div>'+trend()+'</section>'+
-    '<section class="card"><h2>Policy mix</h2><p class="sub">Share of premium</p><div class="donut"><div class="ring" style="background:'+(total?'conic-gradient('+stops+')':'#eef0f5')+'"><div><b>'+short(total)+'</b><span class="sub">'+P.length+' policies</span></div></div><ul class="list">'+mix.map(m=>'<li><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:'+COL[m.i]+'"></i>'+m.t+'</span><b>'+(total?Math.round(m.v/total*100):0)+'%</b></li>').join('')+'</ul></div></section></div>'+
-    '<div class="row3"><section class="card"><h2>Business by staff</h2><ul class="list">'+team.map(t=>'<li style="display:block"><div style="display:flex;justify-content:space-between"><span>'+t.n+' <span class="sub">· '+t.c+' policies</span></span><b>'+short(t.v)+'</b></div><div class="bar"><i style="width:'+t.v/top*100+'%"></i></div></li>').join('')+'</ul></section>'+
-    '<section class="card"><h2>Open claims</h2><ul class="list">'+(open(C).slice(0,4).map(c=>li(esc(policy(c.pid).insured),money(c.claimed),chip(c.status))).join('')||'<li class="sub">No open claims in this period.</li>')+'</ul></section>'+
-    '<section class="card"><h2>Next renewals</h2><ul class="list">'+(due.map(p=>li(esc(p.insured),esc(p.type)+' · '+short(p.premium),'<span class="chip">'+date(p.renewal)+'</span>')).join('')||'<li class="sub">None upcoming.</li>')+'</ul></section></div>';
-}
-function prodView(){
-  return table([['Insured'],['Effective / expiry'],['Renewal'],['Underwriters'],['Placed by'],['Premium','#'],['Commission','#'],['Payment']],
-    prods().filter(x=>inRange(x.start,range())).map(p=>'<tr><td><b>'+esc(p.insured)+'</b><small>'+esc(p.type)+'</small></td><td>'+date(p.start)+'<small>'+date(p.expiry)+'</small></td><td>'+date(p.renewal)+'</td><td>'+esc(p.uw)+'</td><td>'+esc(p.by)+'</td><td class="num">'+money(p.premium)+'</td><td class="num">'+money(p.commission)+'</td><td>'+chip(p.pay)+'<small>'+date(p.paydate)+'</small></td></tr>'));
-}
-function claimView(){
-  return table([['Insured'],['Insurer'],['Lodged'],['Description'],['Claimed','#'],['Paid','#'],['Handler'],['Status']],
-    clms().filter(x=>inRange(x.date,range())).map(c=>{const p=policy(c.pid);return '<tr><td><b>'+esc(p.insured)+'</b><small>'+esc(c.kind)+'</small></td><td>'+esc(p.uw.split(/ \d+%/)[0])+'</td><td>'+date(c.date)+'</td><td>'+esc(c.desc)+'</td><td class="num">'+money(c.claimed)+'</td><td class="num">'+money(c.paid)+'</td><td>'+esc(c.by)+'</td><td>'+chip(c.status)+'<br><button class="btn" style="margin-top:8px" data-edit="'+c.id+'">Update</button></td></tr>'}));
-}
-function renewView(){
-  return table([['Renewal date'],['Insured'],['Policy type'],['Premium','#'],['Placed by']],
-    prods().filter(p=>p.renewal>=TODAY).sort((a,b)=>a.renewal.localeCompare(b.renewal)).map(p=>'<tr><td><b>'+date(p.renewal)+'</b></td><td>'+esc(p.insured)+'</td><td>'+esc(p.type)+'</td><td class="num">'+money(p.premium)+'</td><td>'+esc(p.by)+'</td></tr>'));
-}
+        function render() {
+          $("#nav").innerHTML = TABS.map(
+            (t) =>
+              '<button class="nav" data-tab="' +
+              t[0] +
+              '"' +
+              (s.tab === t[0] ? ' aria-current="page"' : "") +
+              ">" +
+              icon(t[2]) +
+              t[1] +
+              "</button>",
+          ).join("");
+          $("#title").textContent = TABS.find((t) => t[0] === s.tab)[1];
+          $("#periodText").textContent =
+            s.tab === "renew"
+              ? "All upcoming renewals"
+              : "Showing " + periodName();
+          $("#seg").hidden = $("#period").hidden = s.tab === "renew";
+          document
+            .querySelectorAll("#seg button")
+            .forEach((b) =>
+              b.setAttribute("aria-pressed", b.dataset.m === s.mode),
+            );
+          const opts =
+            s.mode === "month"
+              ? M.map((m) => m + " 2026")
+              : s.mode === "quarter"
+                ? ["Q1 2026", "Q2 2026", "Q3 2026", "Q4 2026"]
+                : ["2026"];
+          $("#period").innerHTML = opts
+            .map(
+              (o, i) =>
+                '<option value="' +
+                i +
+                '"' +
+                (i === s.idx ? " selected" : "") +
+                ">" +
+                o +
+                "</option>",
+            )
+            .join("");
+          $("#view").innerHTML = {
+            dash,
+            prod: prodView,
+            claims: claimView,
+            renew: renewView,
+          }[s.tab]();
+        }
 
-function render(){
-  $('#nav').innerHTML=TABS.map(t=>'<button class="nav" data-tab="'+t[0]+'"'+(s.tab===t[0]?' aria-current="page"':'')+'>'+icon(t[2])+t[1]+'</button>').join('');
-  $('#title').textContent=TABS.find(t=>t[0]===s.tab)[1];
-  $('#periodText').textContent=s.tab==='renew'?'All upcoming renewals':'Showing '+periodName();
-  $('#seg').hidden=$('#period').hidden=s.tab==='renew';
-  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.mode));
-  const opts=s.mode==='month'?M.map(m=>m+' 2026'):s.mode==='quarter'?['Q1 2026','Q2 2026','Q3 2026','Q4 2026']:['2026'];
-  $('#period').innerHTML=opts.map((o,i)=>'<option value="'+i+'"'+(i===s.idx?' selected':'')+'>'+o+'</option>').join('');
-  $('#view').innerHTML={dash,prod:prodView,claims:claimView,renew:renewView}[s.tab]();
-}
+        let timer;
+        function toast(t) {
+          const el = $("#toast");
+          el.textContent = t;
+          el.hidden = false;
+          clearTimeout(timer);
+          timer = setTimeout(() => (el.hidden = true), 3000);
+        }
 
-let timer;
-function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3000)}
+        const inp = (label, name, type, val, extra) =>
+          "<label>" +
+          label +
+          '<input class="field" name="' +
+          name +
+          '" type="' +
+          (type || "text") +
+          '" value="' +
+          esc(val ?? "") +
+          '" ' +
+          (extra || "") +
+          "></label>";
+        const sel = (label, name, opts, val, cls) =>
+          '<label class="' +
+          (cls || "") +
+          '">' +
+          label +
+          '<select class="field" name="' +
+          name +
+          '">' +
+          opts
+            .map((o) => {
+              const v = Array.isArray(o) ? o : [o, o];
+              return (
+                '<option value="' +
+                esc(v[0]) +
+                '"' +
+                (String(v[0]) === String(val) ? " selected" : "") +
+                ">" +
+                esc(v[1]) +
+                "</option>"
+              );
+            })
+            .join("") +
+          "</select></label>";
+        let form = {};
+        function openForm(kind, id) {
+          form = { kind, id };
+          let title, body;
+          if (kind === "prod") {
+            title = "New business";
+            body =
+              inp("Name of insured", "insured") +
+              sel("Type of policy", "type", TYPES) +
+              inp("Effective date", "start", "date", TODAY) +
+              inp("Expiry date", "expiry", "date", dayBefore(nextYear(TODAY))) +
+              inp("Renewal date", "renewal", "date", nextYear(TODAY)) +
+              inp("Lead underwriter", "uw1") +
+              inp(
+                "Lead share (%)",
+                "share",
+                "number",
+                100,
+                'min="1" max="100"',
+              ) +
+              inp("Co-underwriter (takes the rest)", "uw2") +
+              inp("Premium (₦)", "premium", "number", "", 'min="0"') +
+              inp("Commission (₦)", "commission", "number", "", 'min="0"') +
+              sel("Payment status", "pay", ["Pending", "Paid"]) +
+              inp("Payment date", "paydate", "date");
+          } else if (kind === "claim") {
+            title = "New claim";
+            body =
+              sel(
+                "Policy claimed on",
+                "pid",
+                data.prod.map((p) => [
+                  p.id,
+                  p.insured + " · " + p.type + " · " + date(p.start),
+                ]),
+                data.prod[data.prod.length - 1].id,
+                "wide",
+              ) +
+              inp("Type of claim", "ckind") +
+              inp("Date lodged", "date", "date", TODAY) +
+              inp("Description", "desc") +
+              inp("Amount claimed (₦)", "claimed", "number", "", 'min="0"');
+          } else {
+            const c = data.claims.find((x) => x.id === id);
+            title = "Update claim";
+            body =
+              sel(
+                "Claim status",
+                "status",
+                [
+                  "Lodged",
+                  "Documents requested",
+                  "With insurer",
+                  "Settled",
+                  "Declined",
+                ],
+                c.status,
+              ) + inp("Amount paid (₦)", "paid", "number", c.paid, 'min="0"');
+          }
+          $("#entry").innerHTML =
+            '<h2 id="dlgTitle">' +
+            title +
+            '</h2><div class="grid2">' +
+            body +
+            '</div><p class="err" id="err" role="alert"></p><div class="actions" style="justify-content:flex-end"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">Save</button></div>';
+          $("#dlg").showModal();
+        }
+        $("#entry").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const f = Object.fromEntries(new FormData(e.target)),
+            fail = (t) => {
+              $("#err").textContent = t;
+            };
+          const showMonth = (d) => {
+            if (d.slice(0, 4) === "2026") {
+              s.mode = "month";
+              s.idx = Number(d.slice(5, 7)) - 1;
+            }
+            s.type = "";
+            s.staff = "";
+            $("#type").value = "";
+            $("#staff").value = "";
+          };
+          if (form.kind === "prod") {
+            const share = Number(f.share),
+              premium = Number(f.premium);
+            if (
+              !f.insured.trim() ||
+              !f.uw1.trim() ||
+              !f.start ||
+              !(premium > 0)
+            )
+              return fail(
+                "Enter the insured, lead underwriter, effective date and premium.",
+              );
+            if (!(share > 0 && share <= 100) || (share < 100 && !f.uw2.trim()))
+              return fail("Shares must total 100%. Add a co-underwriter.");
+            data.prod.push({
+              id: Math.max(0, ...data.prod.map((p) => p.id)) + 1,
+              insured: f.insured.trim(),
+              type: f.type,
+              start: f.start,
+              expiry: f.expiry,
+              renewal: f.renewal,
+              uw:
+                f.uw1 +
+                " " +
+                share +
+                "%" +
+                (share < 100 ? ", " + f.uw2 + " " + (100 - share) + "%" : ""),
+              by: s.user,
+              premium,
+              commission: Number(f.commission) || 0,
+              pay: f.pay,
+              paydate: f.paydate,
+            });
+            showMonth(f.start);
+            s.tab = "prod";
+          } else if (form.kind === "claim") {
+            if (!f.ckind.trim() || !f.date || !(Number(f.claimed) > 0))
+              return fail("Enter the claim type, date and amount.");
+            data.claims.push({
+              id: Math.max(0, ...data.claims.map((c) => c.id)) + 1,
+              pid: Number(f.pid),
+              kind: f.ckind.trim(),
+              date: f.date,
+              desc: f.desc,
+              claimed: Number(f.claimed),
+              paid: 0,
+              by: s.user,
+              status: "Lodged",
+            });
+            showMonth(f.date);
+            s.tab = "claims";
+          } else {
+            const c = data.claims.find((x) => x.id === form.id);
+            c.status = f.status;
+            c.paid = Number(f.paid) || 0;
+          }
+          save();
+          $("#dlg").close();
+          render();
+          toast("Saved");
+        });
 
-const inp=(label,name,type,val,extra)=>'<label>'+label+'<input class="field" name="'+name+'" type="'+(type||'text')+'" value="'+esc(val??'')+'" '+(extra||'')+'></label>';
-const sel=(label,name,opts,val,cls)=>'<label class="'+(cls||'')+'">'+label+'<select class="field" name="'+name+'">'+opts.map(o=>{const v=Array.isArray(o)?o:[o,o];return '<option value="'+esc(v[0])+'"'+(String(v[0])===String(val)?' selected':'')+'>'+esc(v[1])+'</option>'}).join('')+'</select></label>';
-let form={};
-function openForm(kind,id){
-  form={kind,id};
-  let title,body;
-  if(kind==='prod'){title='New business';body=
-    inp('Name of insured','insured')+sel('Type of policy','type',TYPES)+inp('Effective date','start','date',TODAY)+inp('Expiry date','expiry','date',dayBefore(nextYear(TODAY)))+inp('Renewal date','renewal','date',nextYear(TODAY))+inp('Lead underwriter','uw1')+inp('Lead share (%)','share','number',100,'min="1" max="100"')+inp('Co-underwriter (takes the rest)','uw2')+inp('Premium (₦)','premium','number','','min="0"')+inp('Commission (₦)','commission','number','','min="0"')+sel('Payment status','pay',['Pending','Paid'])+inp('Payment date','paydate','date');
-  }else if(kind==='claim'){title='New claim';body=
-    sel('Policy claimed on','pid',data.prod.map(p=>[p.id,p.insured+' · '+p.type+' · '+date(p.start)]),data.prod[data.prod.length-1].id,'wide')+inp('Type of claim','ckind')+inp('Date lodged','date','date',TODAY)+inp('Description','desc')+inp('Amount claimed (₦)','claimed','number','','min="0"');
-  }else{const c=data.claims.find(x=>x.id===id);title='Update claim';body=
-    sel('Claim status','status',['Lodged','Documents requested','With insurer','Settled','Declined'],c.status)+inp('Amount paid (₦)','paid','number',c.paid,'min="0"');
-  }
-  $('#entry').innerHTML='<h2 id="dlgTitle">'+title+'</h2><div class="grid2">'+body+'</div><p class="err" id="err" role="alert"></p><div class="actions" style="justify-content:flex-end"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary">Save</button></div>';
-  $('#dlg').showModal();
-}
-$('#entry').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=Object.fromEntries(new FormData(e.target)), fail=t=>{$('#err').textContent=t};
-  const showMonth=d=>{if(d.slice(0,4)==='2026'){s.mode='month';s.idx=Number(d.slice(5,7))-1}s.type='';s.staff='';$('#type').value='';$('#staff').value=''};
-  if(form.kind==='prod'){
-    const share=Number(f.share), premium=Number(f.premium);
-    if(!f.insured.trim()||!f.uw1.trim()||!f.start||!(premium>0))return fail('Enter the insured, lead underwriter, effective date and premium.');
-    if(!(share>0&&share<=100)||(share<100&&!f.uw2.trim()))return fail('Shares must total 100%. Add a co-underwriter.');
-    data.prod.push({id:Math.max(0,...data.prod.map(p=>p.id))+1,insured:f.insured.trim(),type:f.type,start:f.start,expiry:f.expiry,renewal:f.renewal,uw:f.uw1+' '+share+'%'+(share<100?', '+f.uw2+' '+(100-share)+'%':''),by:s.user,premium,commission:Number(f.commission)||0,pay:f.pay,paydate:f.paydate});
-    showMonth(f.start);s.tab='prod';
-  }else if(form.kind==='claim'){
-    if(!f.ckind.trim()||!f.date||!(Number(f.claimed)>0))return fail('Enter the claim type, date and amount.');
-    data.claims.push({id:Math.max(0,...data.claims.map(c=>c.id))+1,pid:Number(f.pid),kind:f.ckind.trim(),date:f.date,desc:f.desc,claimed:Number(f.claimed),paid:0,by:s.user,status:'Lodged'});
-    showMonth(f.date);s.tab='claims';
-  }else{
-    const c=data.claims.find(x=>x.id===form.id);c.status=f.status;c.paid=Number(f.paid)||0;
-  }
-  save();$('#dlg').close();render();toast('Saved');
-});
+        function exportCSV() {
+          const q = (v) => {
+            let t = String(v ?? "");
+            if (/^[=+\-@]/.test(t)) t = "'" + t;
+            return '"' + t.replace(/"/g, '""') + '"';
+          };
+          const claims = s.tab === "claims",
+            renew = s.tab === "renew";
+          const rows = claims
+            ? [
+                [
+                  "Insured",
+                  "Type of claim",
+                  "Insurer",
+                  "Date lodged",
+                  "Description",
+                  "Amount claimed",
+                  "Amount paid",
+                  "Handler",
+                  "Status",
+                ],
+              ].concat(
+                clms()
+                  .filter((x) => inRange(x.date, range()))
+                  .map((c) => [
+                    policy(c.pid).insured,
+                    c.kind,
+                    policy(c.pid).uw.split(/ \d+%/)[0],
+                    c.date,
+                    c.desc,
+                    c.claimed,
+                    c.paid,
+                    c.by,
+                    c.status,
+                  ]),
+              )
+            : [
+                [
+                  "Insured",
+                  "Policy type",
+                  "Effective",
+                  "Expiry",
+                  "Renewal",
+                  "Underwriters",
+                  "Placed by",
+                  "Premium",
+                  "Commission",
+                  "Payment status",
+                  "Payment date",
+                ],
+              ].concat(
+                prods()
+                  .filter((p) =>
+                    renew ? p.renewal >= TODAY : inRange(p.start, range()),
+                  )
+                  .map((p) => [
+                    p.insured,
+                    p.type,
+                    p.start,
+                    p.expiry,
+                    p.renewal,
+                    p.uw,
+                    p.by,
+                    p.premium,
+                    p.commission,
+                    p.pay,
+                    p.paydate,
+                  ]),
+              );
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(
+            new Blob(
+              ["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")],
+              { type: "text/csv;charset=utf-8" },
+            ),
+          );
+          a.download =
+            (claims ? "claims" : renew ? "renewals" : "production") + ".csv";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
 
-function exportCSV(){
-  const q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
-  const claims=s.tab==='claims', renew=s.tab==='renew';
-  const rows=claims?[['Insured','Type of claim','Insurer','Date lodged','Description','Amount claimed','Amount paid','Handler','Status']].concat(clms().filter(x=>inRange(x.date,range())).map(c=>[policy(c.pid).insured,c.kind,policy(c.pid).uw.split(/ \d+%/)[0],c.date,c.desc,c.claimed,c.paid,c.by,c.status]))
-    :[['Insured','Policy type','Effective','Expiry','Renewal','Underwriters','Placed by','Premium','Commission','Payment status','Payment date']].concat(prods().filter(p=>renew?p.renewal>=TODAY:inRange(p.start,range())).map(p=>[p.insured,p.type,p.start,p.expiry,p.renewal,p.uw,p.by,p.premium,p.commission,p.pay,p.paydate]));
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-  a.download=(claims?'claims':renew?'renewals':'production')+'.csv';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();s.user=$('#user').value;$('#name').textContent=s.user;$('#login').hidden=true;$('#app').hidden=false;render()});
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-m],[data-month],[data-edit],button');
-  if(!t)return;
-  if(t.dataset.tab){s.tab=t.dataset.tab;render()}
-  else if(t.dataset.m){const m=s.mode==='month'?s.idx:s.mode==='quarter'?s.idx*3+2:11;s.mode=t.dataset.m;s.idx=s.mode==='month'?m:s.mode==='quarter'?Math.floor(m/3):0;render()}
-  else if(t.dataset.month!==undefined){s.mode='month';s.idx=Number(t.dataset.month);render()}
-  else if(t.dataset.edit)openForm('update',Number(t.dataset.edit));
-  else if(t.id==='addProd')openForm('prod');
-  else if(t.id==='addClaim')openForm('claim');
-  else if(t.id==='cancel')$('#dlg').close();
-  else if(t.id==='export')exportCSV();
-  else if(t.id==='reset'){data=seed();save();render();toast('Demo data restored')}
-  else if(t.id==='out'){$('#app').hidden=true;$('#login').hidden=false}
-});
-$('#period').onchange=e=>{s.idx=Number(e.target.value);render()};
-$('#type').onchange=e=>{s.type=e.target.value;render()};
-$('#staff').onchange=e=>{s.staff=e.target.value;render()};
-})();
-</script>
-</body>
+        $("#loginForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          s.user = $("#user").value;
+          $("#name").textContent = s.user;
+          $("#login").hidden = true;
+          $("#app").hidden = false;
+          render();
+        });
+        document.addEventListener("click", (e) => {
+          const t = e.target.closest(
+            "[data-tab],[data-m],[data-month],[data-edit],button",
+          );
+          if (!t) return;
+          if (t.dataset.tab) {
+            s.tab = t.dataset.tab;
+            render();
+          } else if (t.dataset.m) {
+            const m =
+              s.mode === "month"
+                ? s.idx
+                : s.mode === "quarter"
+                  ? s.idx * 3 + 2
+                  : 11;
+            s.mode = t.dataset.m;
+            s.idx =
+              s.mode === "month"
+                ? m
+                : s.mode === "quarter"
+                  ? Math.floor(m / 3)
+                  : 0;
+            render();
+          } else if (t.dataset.month !== undefined) {
+            s.mode = "month";
+            s.idx = Number(t.dataset.month);
+            render();
+          } else if (t.dataset.edit) openForm("update", Number(t.dataset.edit));
+          else if (t.id === "addProd") openForm("prod");
+          else if (t.id === "addClaim") openForm("claim");
+          else if (t.id === "cancel") $("#dlg").close();
+          else if (t.id === "export") exportCSV();
+          else if (t.id === "reset") {
+            data = seed();
+            save();
+            render();
+            toast("Demo data restored");
+          } else if (t.id === "out") {
+            $("#app").hidden = true;
+            $("#login").hidden = false;
+          }
+        });
+        $("#period").onchange = (e) => {
+          s.idx = Number(e.target.value);
+          render();
+        };
+        $("#type").onchange = (e) => {
+          s.type = e.target.value;
+          render();
+        };
+        $("#staff").onchange = (e) => {
+          s.staff = e.target.value;
+          render();
+        };
+      })();
+    </script>
+  </body>
 </html>
